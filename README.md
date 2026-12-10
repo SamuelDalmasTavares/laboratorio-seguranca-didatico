@@ -27,7 +27,7 @@ preveni-los e se recuperar** deles.
 ## Instalação (Windows / PowerShell)
 
 ```powershell
-git clone https://github.com/<seu-usuario>/laboratorio-seguranca-didatico.git
+git clone https://github.com/SamuelDalmasTavares/laboratorio-seguranca-didatico.git
 cd laboratorio-seguranca-didatico
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
