@@ -1,0 +1,16 @@
+# Conteúdo gerado pelo laboratório (arquivos fictícios, chaves, logs, backups)
+sandbox/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# Editores / SO
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
