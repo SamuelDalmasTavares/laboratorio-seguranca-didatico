@@ -48,7 +48,7 @@ def interactive() -> None:
         choice = Prompt.ask("\nEscolha", choices=[k for k, _, _ in MENU], show_choices=False)
         action = next(fn for k, _, fn in MENU if k == choice)
         if action is None:
-            demos.console.print("Até a próxima! 🔐")
+            demos.console.print("Até a próxima!")
             return
         demos.console.rule()
         try:

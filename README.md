@@ -1,10 +1,10 @@
-# 🔐 Laboratório Didático de Segurança
+# Laboratório Didático de Segurança
 
 Laboratório em Python, **exclusivamente educacional e defensivo**, que mostra de forma visual
 (no terminal) como funcionam **ransomware** e **keyloggers** e, principalmente, **como detectá-los,
 preveni-los e se recuperar** deles.
 
-> ⚠️ Este projeto **não é malware**. Ele não se espalha, não se oculta, não persiste, não captura o
+> **Aviso:** Este projeto **não é malware**. Ele não se espalha, não se oculta, não persiste, não captura o
 > teclado do sistema e não envia dados pela rede. Tudo acontece em uma pasta própria (`sandbox/`)
 > e apenas com arquivos fictícios criados pelo próprio laboratório. Veja
 > [docs/SEGURANCA_DO_LAB.md](docs/SEGURANCA_DO_LAB.md).

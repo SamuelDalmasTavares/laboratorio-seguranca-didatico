@@ -128,7 +128,7 @@ def ransomware_attack(auto: bool = False, delay: float = 0.4) -> None:
     def on_progress(name: str, before: bytes, after: bytes) -> None:
         e1, e2 = defense.shannon_entropy(before), defense.shannon_entropy(after)
         table.add_row(name, _preview(before, 28), _preview(after, 28), f"{e1:.2f} → {e2:.2f}")
-        console.print(f"  [red]🔒[/] {name}")
+        console.print(f"  [red]criptografado:[/] {name}")
 
     report = ransomware_sim.encrypt_files(sb, key, delay=delay, on_progress=on_progress)
     console.print(table)
@@ -156,9 +156,9 @@ def ransomware_recover(auto: bool = False) -> None:
     table.add_column("Arquivo")
     table.add_column("Integridade (SHA-256)")
     for n in rep.hash_ok:
-        table.add_row(n, "[green]idêntico ao original ✔[/]")
+        table.add_row(n, "[green]idêntico ao original[/]")
     for n in rep.hash_mismatch:
-        table.add_row(n, "[red]diferente do original ✘[/]")
+        table.add_row(n, "[red]diferente do original[/]")
     for n in rep.failed:
         table.add_row(n, "[red]falha ao descriptografar[/]")
     console.print(table)
@@ -232,7 +232,7 @@ def keylogger_demo(auto: bool = False) -> None:
             view.append(" ")
         console.print(view)
         for f in keylogger_sim.analyze_text(line):
-            console.print(f"    [yellow]⚠ dado sensível detectado:[/] {f.kind} → [red]{escape(f.value)}[/]")
+            console.print(f"    [yellow]Alerta: dado sensível detectado:[/] {f.kind} → [red]{escape(f.value)}[/]")
 
     if not session.events:
         return
@@ -358,12 +358,12 @@ def defense_canary(auto: bool = False) -> None:
     t0 = time.time()
     report = ransomware_sim.encrypt_files(
         sb, key, delay=0.6, stop_event=stop,
-        on_progress=lambda n, *_: console.print(f"  [red]🔒[/] {n}"),
+        on_progress=lambda n, *_: console.print(f"  [red]criptografado:[/] {n}"),
     )
     monitor.stop()
     total = len(sb.load_manifest())
     if monitor.detected_at:
-        console.print(f"[bold green]🚨 Canário alterado! Ataque interrompido após "
+        console.print(f"[bold green]ALERTA: Canário alterado! Ataque interrompido após "
                       f"{monitor.detected_at - t0:.2f}s.[/]")
     console.print(f"Arquivos atingidos: [red]{len(report.encrypted)}[/] de {total}. "
                   f"Arquivos salvos: [green]{total - len(report.encrypted)}[/].")
